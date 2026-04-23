@@ -1,0 +1,131 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="page-hero">
+  <div class="container"><div class="page-hero-content">
+    <div class="section-eyebrow">Our Story</div>
+    <h1>Redefining How the <em style="color:var(--gold-light);font-style:italic;">World Works</em></h1>
+    <p>Born from a frustration with unreliable services — built to make skilled work accessible, transparent, and trustworthy for every Indian home.</p>
+    <div class="page-breadcrumb"><a href="{% url 'index' %}">Home</a><span>/</span>About</div>
+  </div></div>
+</div>
+
+<!-- MISSION -->
+<section class="section-pad" style="background:var(--white);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;" class="r-grid">
+      <div class="img-hover reveal-left">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Our Team" style="width:100%;border-radius:var(--r-xl);box-shadow:var(--shadow-xl);">
+      </div>
+      <div class="reveal-right">
+        <div class="section-eyebrow">Our Mission</div>
+        <h2 class="section-title">Why We <em class="highlight">Exist</em></h2>
+        <p style="color:var(--text-muted);line-height:1.9;margin-top:14px;">SkillConnect was born from a frustration: finding a reliable skilled worker was too hard, too slow, and too unpredictable. We built a platform that solves this with AI-powered matching, verified professionals, and real-time tracking.</p>
+        <p style="color:var(--text-muted);line-height:1.9;margin-top:14px;">We believe every skilled worker deserves fair opportunity and every customer deserves quality service — technology bridges that gap.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px;">
+          <div style="padding:24px;background:var(--gold-pale);border:1px solid var(--border-gold);border-radius:var(--r-lg);">
+            <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--gold);">2022</div>
+            <div style="font-size:.84rem;color:var(--text-muted);margin-top:4px;">Year Founded</div>
+          </div>
+          <div style="padding:24px;background:var(--gold-pale);border:1px solid var(--border-gold);border-radius:var(--r-lg);">
+            <div style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--gold);">22+</div>
+            <div style="font-size:.84rem;color:var(--text-muted);margin-top:4px;">States Covered</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section-pad" style="background:var(--surface-2);">
+  <div class="container">
+    <div style="text-align:center;max-width:500px;margin:0 auto 52px;">
+      <div class="section-eyebrow">Core Values</div>
+      <h2 class="section-title">What We <em class="highlight">Believe In</em></h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal delay-1">
+        <div class="icon-box"><i class="bi bi-heart"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Integrity First</h4>
+        <p style="font-size:.85rem;color:var(--text-muted);line-height:1.8;">Every transaction, booking and review handled with total transparency and honesty.</p>
+      </div>
+      <div class="card reveal delay-2">
+        <div class="icon-box"><i class="bi bi-cpu"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Innovation Driven</h4>
+        <p style="font-size:.85rem;color:var(--text-muted);line-height:1.8;">Leveraging AI and ML to match talent with precision — every single time.</p>
+      </div>
+      <div class="card reveal delay-3">
+        <div class="icon-box"><i class="bi bi-globe2"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Sustainable Impact</h4>
+        <p style="font-size:.85rem;color:var(--text-muted);line-height:1.8;">Building professional ecosystems that lift communities and create lasting livelihoods.</p>
+      </div>
+      <div class="card reveal delay-1">
+        <div class="icon-box"><i class="bi bi-shield-check"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Safety Always</h4>
+        <p style="font-size:.85rem;color:var(--text-muted);line-height:1.8;">Every worker is background-checked, biometrically verified, and trained to our standards.</p>
+      </div>
+      <div class="card reveal delay-2">
+        <div class="icon-box"><i class="bi bi-people"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Worker First</h4>
+        <p style="font-size:.85rem;color:var(--text-muted);line-height:1.8;">Fair wages, training resources, and tools to grow income and reputation on the platform.</p>
+      </div>
+      <div class="card reveal delay-3">
+        <div class="icon-box"><i class="bi bi-stars"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Excellence</h4>
+        <p style="font-size:.85rem;color:var(--text-muted);line-height:1.8;">98% satisfaction rate because we constantly raise the bar on quality and reliability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section-pad" style="background:var(--white);">
+  <div class="container">
+    <div style="text-align:center;max-width:500px;margin:0 auto 52px;">
+      <div class="section-eyebrow">Leadership</div>
+      <h2 class="section-title">The People <em class="highlight">Behind</em> SkillConnect</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal delay-1" style="text-align:center;">
+        <div style="width:80px;height:80px;border-radius:50%;background:var(--gold-pale);border:3px solid var(--border-gold);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--gold);margin:0 auto 16px;box-shadow:var(--shadow-gold);">A</div>
+        <h4 style="font-size:1.05rem;color:var(--text-dark);">Arjun Kapoor</h4>
+        <p style="color:var(--gold);font-size:.82rem;margin:4px 0 12px;">Chief Executive Officer</p>
+        <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;">Ex-Google engineer, 15 years in workforce tech. Passionate about India's skilled workforce potential.</p>
+      </div>
+      <div class="card reveal delay-2" style="text-align:center;">
+        <div style="width:80px;height:80px;border-radius:50%;background:var(--gold-pale);border:3px solid var(--border-gold);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--gold);margin:0 auto 16px;box-shadow:var(--shadow-gold);">M</div>
+        <h4 style="font-size:1.05rem;color:var(--text-dark);">Meera Nair</h4>
+        <p style="color:var(--gold);font-size:.82rem;margin:4px 0 12px;">Chief Technology Officer</p>
+        <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;">AI/ML specialist and former Amazon engineer. Architect of SkillConnect's smart matching engine.</p>
+      </div>
+      <div class="card reveal delay-3" style="text-align:center;">
+        <div style="width:80px;height:80px;border-radius:50%;background:var(--gold-pale);border:3px solid var(--border-gold);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--gold);margin:0 auto 16px;box-shadow:var(--shadow-gold);">S</div>
+        <h4 style="font-size:1.05rem;color:var(--text-dark);">Saurabh Jain</h4>
+        <p style="color:var(--gold);font-size:.82rem;margin:4px 0 12px;">Chief Operations Officer</p>
+        <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;">Operations expert who scaled startups across 100+ cities and 5 countries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-pad-sm" style="background:var(--surface-2);">
+  <div class="container" style="max-width:1100px;">
+    <div class="cta-block reveal">
+      <h2>Join the SkillConnect Family</h2>
+      <p>Whether you need quality service or want to grow as a skilled professional — we have a place for you.</p>
+      <div class="cta-btns">
+        <a href="{% url 'services' %}" class="btn btn-white btn-lg">Book a Service <i class="bi bi-arrow-right"></i></a>
+        <a href="{% url 'career' %}" class="btn btn-ghost-white btn-lg">Join as Worker</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>.r-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}@media(max-width:768px){.r-grid{grid-template-columns:1fr;gap:40px;}}</style>
+
+{% endblock %}
+

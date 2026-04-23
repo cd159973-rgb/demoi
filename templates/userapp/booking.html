@@ -1,0 +1,279 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="section-eyebrow">Smart Booking</div>
+      <h1>Book a <em style="color:var(--gold-light);font-style:italic;">Service</em></h1>
+      <p>Fill the form below and our AI will find the best professional for your exact need.</p>
+      <div class="page-breadcrumb"><a href="{% url 'index' %}">Home</a><span>/</span><a
+          href="{% url 'services' %}">Services</a><span>/</span>Book</div>
+    </div>
+  </div>
+</div>
+<section class="section-pad">
+  <div class="container" style="max-width:820px;">
+    <div class="prog-bar">
+      <div class="prog-item active" id="pi1">
+        <div class="prog-circle">1</div>
+        <div class="prog-lbl">Details</div>
+      </div>
+      <div class="prog-line"></div>
+      <div class="prog-item" id="pi2">
+        <div class="prog-circle">2</div>
+        <div class="prog-lbl">Schedule</div>
+      </div>
+      <div class="prog-line"></div>
+      <div class="prog-item" id="pi3">
+        <div class="prog-circle">3</div>
+        <div class="prog-lbl">Confirm</div>
+      </div>
+    </div>
+    <form method="POST" id="bForm">
+      {% csrf_token %}
+
+      <h4>Selected Service: {{ service.name }}</h4>
+      <p>Price: ₹{{ service.base_price }}</p>
+
+      <input type="hidden" name="service_id" value="{{ service.id }}">
+
+      <!-- Step 1 -->
+      <div class="book-step" id="bookStep1" style="display:block;">
+        <div
+          style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:40px;box-shadow:var(--shadow-sm);margin-bottom:24px;">
+          <h3 style="font-family:var(--font-display);font-size:1.4rem;color:var(--text-dark);margin-bottom:24px;">Your
+            Details</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group"><label class="form-label">Full Name *</label>
+              <input type="text" name="full_name" class="form-control" required>
+            </div>
+
+            <div class="form-group"><label class="form-label">Phone *</label>
+              <input type="tel" name="phone" class="form-control" required>
+            </div>
+
+          </div>
+          <div class="form-group"><label class="form-label">Address *</label>
+            <input type="text" name="address" class="form-control" required>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group"><label class="form-label">City *</label>
+              <input type="text" name="city" class="form-control" required>
+            </div>
+
+            <div class="form-group"><label class="form-label">Pincode *</label>
+              <input type="text" name="pincode" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group"><label class="form-label">Describe the Issue</label>
+            <textarea class="form-control" name="description" rows="4"
+              placeholder="Describe what needs to be done..."></textarea>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <button type="button" class="btn btn-primary btn-lg" onclick="nextStep(2)">Continue <i
+              class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="book-step" id="bookStep2" style="display:none;">
+        <div
+          style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:40px;box-shadow:var(--shadow-sm);margin-bottom:24px;">
+          <h3 style="font-family:var(--font-display);font-size:1.4rem;color:var(--text-dark);margin-bottom:24px;">
+            Schedule Your Visit</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group"><label class="form-label">Preferred Date *</label>
+              <input type="date" name="date" class="form-control" required>
+            </div>
+            <div class="form-group"><label class="form-label">Preferred Time *</label>
+              <select class="form-control" name="time" required>
+                <option value="">Select slot</option>
+                <option value="09:00">Morning (8AM–11AM)</option>
+                <option value="13:00">Afternoon (11AM–2PM)</option>
+                <option value="16:00">Evening (2PM–5PM)</option>
+                <option value="19:00">Night (5PM–8PM)</option>
+              </select>
+            </div>
+          </div>
+          <div
+            style="padding:20px;background:var(--gold-pale);border:1px solid var(--border-gold);border-radius:var(--r-lg);margin-top:8px;display:flex;gap:14px;align-items:flex-start;">
+            <i class="bi bi-cpu" style="color:var(--gold);font-size:1.3rem;flex-shrink:0;margin-top:2px;"></i>
+            <div>
+              <div style="font-weight:700;font-size:.92rem;color:var(--navy);">AI Matching in Progress</div>
+              <div style="font-size:.83rem;color:var(--text-muted);margin-top:4px;">Our system assigns the top-rated,
+                nearest available professional for your selected time slot — automatically.</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <button type="button" class="btn btn-outline btn-lg" onclick="nextStep(1)"><i class="bi bi-arrow-left"></i>
+            Back</button>
+          <button type="button" class="btn btn-primary btn-lg" onclick="nextStep(3)">Review <i
+              class="bi bi-arrow-right"></i></button>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="book-step" id="bookStep3" style="display:none;">
+        <div
+          style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:40px;box-shadow:var(--shadow-sm);margin-bottom:24px;">
+          <h3 style="font-family:var(--font-display);font-size:1.4rem;color:var(--text-dark);margin-bottom:24px;">
+            Confirm Booking</h3>
+          <div
+            style="background:var(--surface-2);border-radius:var(--r-lg);padding:24px;margin-bottom:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div>
+              <div
+                style="font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;">
+                Service</div>
+              <div style="font-weight:600;color:var(--text-dark);" id="reviewService"></div>
+            </div>
+            <div>
+              <div
+                style="font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;">
+                Estimate</div>
+              <div style="font-weight:700;color:var(--gold);" id="reviewPrice"></div>
+            </div>
+            <div>
+              <div
+                style="font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;">
+                Type</div>
+              <div style="font-weight:600;color:var(--gold);" id="reviewAddress"></div>
+            </div>
+            <div>
+              <div
+                style="font-size:.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px;">
+                Payment</div>
+              <div style="font-weight:600;color:var(--text-dark);">Pay After Service</div>
+            </div>
+          </div>
+          <label
+            style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:.88rem;color:var(--text-muted);">
+            <input type="checkbox" required style="width:16px;height:16px;accent-color:var(--navy);">
+            I agree to the <a href="#" style="color:var(--gold);">Terms</a> &amp; <a href="#"
+              style="color:var(--gold);">Privacy Policy</a>
+          </label>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <button type="button" class="btn btn-outline btn-lg" onclick="nextStep(2)"><i class="bi bi-arrow-left"></i>
+            Back</button>
+          <button type="submit" class="btn btn-gold btn-lg">Confirm Booking ✓</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .prog-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 48px;
+  }
+
+  .prog-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .prog-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--surface-3);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: .9rem;
+    color: var(--text-muted);
+    transition: var(--t);
+  }
+
+  .prog-item.active .prog-circle {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .prog-item.done .prog-circle {
+    background: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+  }
+
+  .prog-lbl {
+    font-size: .72rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  .prog-item.active .prog-lbl {
+    color: var(--navy);
+  }
+
+  .prog-line {
+    flex: 1;
+    height: 2px;
+    background: var(--border);
+    min-width: 50px;
+    margin: 0 8px;
+    margin-bottom: 20px;
+  }
+</style>
+
+<script>
+  function nextStep(step) {
+    document.querySelectorAll('.book-step').forEach(el => el.style.display = 'none');
+
+    document.getElementById('bookStep' + step).style.display = 'block';
+
+    document.querySelectorAll('.prog-item').forEach(el => el.classList.remove('active'));
+
+    document.getElementById('pi' + step).classList.add('active');
+  }
+</script>
+<script>
+function nextStep(step) {
+
+  // hide all steps
+  document.querySelectorAll('.book-step').forEach(el => el.style.display = 'none');
+
+  // show selected step
+  document.getElementById('bookStep' + step).style.display = 'block';
+
+  // progress bar update (optional)
+  document.querySelectorAll('.prog-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('pi' + step).classList.add('active');
+
+  // 🔥 When going to review step
+  if (step === 3) {
+    document.getElementById('reviewService').innerText = "{{ service.name }}";
+    document.getElementById('reviewPrice').innerText = "₹{{ service.base_price }}";
+
+    document.getElementById('reviewDate').innerText =
+      document.querySelector('[name="date"]').value;
+
+    document.getElementById('reviewTime').innerText =
+      document.querySelector('[name="time"]').value;
+
+    document.getElementById('reviewAddress').innerText =
+      document.querySelector('[name="address"]').value;
+  }
+}
+
+// 🔥 Show first step automatically
+document.getElementById('bookStep1').style.display = 'block';
+</script>
+
+{% endblock %}

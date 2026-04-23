@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — SkillConnect</title>
+
+  <link rel="stylesheet" href="{% static 'userapp/style.css' %}">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card" style="max-width:520px; margin:auto;">
+
+    <h2 style="text-align:center;">Create Account</h2>
+
+    <!-- Messages -->
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color:red;text-align:center;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+
+    <!-- ROLE SELECT -->
+    <div style="display:flex;gap:10px;margin-bottom:20px;">
+      <button type="button" class="role-btn active" onclick="setRole('USER')">User</button>
+      <button type="button" class="role-btn" onclick="setRole('WORKER')">Worker</button>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <input type="hidden" name="role" id="roleInput" value="USER">
+
+      <!-- NAME -->
+      <div style="display:flex; gap:10px;">
+        <input type="text" name="first_name" placeholder="First Name" required class="form-control">
+        <input type="text" name="last_name" placeholder="Last Name" required class="form-control">
+      </div>
+
+      <input type="email" name="email" placeholder="Email" required class="form-control">
+
+      <input type="text" name="username" placeholder="Username" required class="form-control">
+
+      <input type="file" name="profile_image" placeholder="Profile Image" required class="form-control">
+
+      <input type="number" name="phone" placeholder="Phone Number" required class="form-control">
+
+      <input type="text" name="city" placeholder="City" required class="form-control">
+
+      <input type="text" name="pincode" placeholder="Pincode" required class="form-control">
+
+      
+      
+
+
+      <!-- WORKER ONLY -->
+      <div class="worker-field" style="display:none;">
+        <input type="text" name="phone" placeholder="Phone Number" class="form-control">
+      </div>
+
+      <!-- PASSWORD -->
+      <input type="password" name="password" placeholder="Password" required class="form-control">
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required class="form-control">
+
+      <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">
+        Register
+      </button>
+    </form>
+
+    <p style="text-align:center;margin-top:10px;">
+      Already have account?
+      <a href="{% url 'login' %}">Login</a>
+    </p>
+
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+function setRole(role) {
+  document.getElementById('roleInput').value = role;
+
+  const workerFields = document.querySelectorAll('.worker-field');
+
+  if (role === 'WORKER') {
+    workerFields.forEach(el => el.style.display = 'block');
+  } else {
+    workerFields.forEach(el => el.style.display = 'none');
+  }
+
+  // button active state
+  document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// validation
+document.querySelector("form").addEventListener("submit", function(e) {
+  const role = document.getElementById("roleInput").value;
+
+  if (role === "WORKER") {
+    const phone = document.querySelector("input[name='phone']").value;
+
+    if (!phone) {
+      alert("Phone is required for workers!");
+      e.preventDefault();
+    }
+  }
+});
+</script>
+
+<style>
+.form-control {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+.role-btn {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+}
+
+.role-btn.active {
+  background: #000;
+  color: #fff;
+}
+
+.btn {
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+}
+</style>
+
+</body>
+</html>

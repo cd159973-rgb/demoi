@@ -1,0 +1,84 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %}
+
+
+  <div class="page-hero" style="padding:140px 0 60px;">
+    <div class="container" style="max-width:800px;">
+      <div class="page-hero-content">
+        <div class="section-eyebrow">Product Update</div>
+        <h1 style="font-size:clamp(2rem,4vw,3rem);">SkillConnect 2.0: Everything New in Smart Worker Assignment</h1>
+        <div style="display:flex;align-items:center;gap:16px;justify-content:center;margin-top:20px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div
+              style="width:34px;height:34px;border-radius:50%;background:rgba(201,147,58,.2);border:2px solid var(--gold-light);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;color:var(--gold-light);">
+              A</div><span style="font-size:.84rem;color:rgba(255,255,255,.7);">Arjun Kapoor, CEO</span>
+          </div>
+          <span style="color:rgba(255,255,255,.3);">·</span><span
+            style="font-size:.82rem;color:rgba(255,255,255,.5);">January 28, 2026</span>
+          <span style="color:rgba(255,255,255,.3);">·</span><span style="font-size:.82rem;color:rgba(255,255,255,.5);">8
+            min read</span>
+        </div>
+        <div class="page-breadcrumb"><a href="{% url 'index' %}">Home</a><span>/</span><a
+            href="{% url 'blog' %}">Blog</a><span>/</span>Article</div>
+      </div>
+    </div>
+  </div>
+  <section class="section-pad" style="padding-top:0;background:var(--surface-2);">
+    <div class="container" style="max-width:800px;">
+      <div class="img-hover reveal"
+        style="margin-top:-40px;border-radius:var(--r-xl);box-shadow:var(--shadow-xl);overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6958?auto=format&fit=crop&w=1200&q=80" alt=""
+          style="width:100%;max-height:460px;object-fit:cover;display:block;">
+      </div>
+    </div>
+  </section>
+  <section class="section-pad" style="padding-top:60px;">
+    <div class="container" style="max-width:760px;">
+      <div style="font-size:1.05rem;color:var(--text-body);line-height:1.9;">
+        <p
+          style="font-size:1.15rem;color:var(--text-dark);font-weight:500;margin-bottom:28px;font-family:var(--font-display);line-height:1.6;">
+          Today, we're proud to announce SkillConnect 2.0 — the most significant update to our platform since launch.
+          This release fundamentally reimagines how workers are matched, authenticated, and managed.</p>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--text-dark);margin:36px 0 14px;">The New
+          AI Matching Engine</h3>
+        <p style="margin-bottom:18px;">Our original matching system used a simple proximity + availability model.
+          SkillConnect 2.0 introduces a multi-factor scoring algorithm that weighs six variables simultaneously — skill
+          certifications, proximity, historical ratings, completion rates, response time averages, and customer feedback
+          sentiment.</p>
+        <p style="margin-bottom:28px;">In beta testing across 12,000 bookings, this reduced mismatches by 68% and
+          improved first-visit completion rates from 74% to 91%.</p>
+        <div
+          style="background:var(--gold-pale);border:1px solid var(--border-gold);border-radius:var(--r-lg);padding:28px;margin:28px 0;border-left:4px solid var(--gold);">
+          <div
+            style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:10px;">
+            Key Insight</div>
+          <p
+            style="color:var(--text-dark);font-size:1rem;font-family:var(--font-display);line-height:1.6;font-style:italic;">
+            "Workers who maintain a 4.7+ rating and respond within 5 minutes get 3× more bookings. Our new algorithm
+            actively rewards these behaviors."</p>
+        </div>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--text-dark);margin:36px 0 14px;">Face
+          Recognition Authentication</h3>
+        <p style="margin-bottom:18px;">Worker fraud was a pain point in our early days. SkillConnect 2.0 solves this
+          with biometric face authentication at the point of job start — 99.2% accuracy, false-acceptance rate below
+          0.01%.</p>
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;color:var(--text-dark);margin:36px 0 14px;">New
+          Admin Analytics Dashboard</h3>
+        <p style="margin-bottom:28px;">Enterprise clients now have real-time dashboards showing bookings, worker
+          performance, and predictive demand forecasting. Early partners have reduced operational costs by an average of
+          22%.</p>
+        <div
+          style="border-top:1px solid var(--border);padding-top:28px;margin-top:36px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+          <div style="display:flex;gap:10px;align-items:center;"><span
+              style="font-size:.78rem;color:var(--text-muted);">Share:</span><a href="#"
+              style="color:var(--gold);font-size:.82rem;font-weight:700;">Twitter</a><a href="#"
+              style="color:var(--gold);font-size:.82rem;font-weight:700;">LinkedIn</a><a href="#"
+              style="color:var(--gold);font-size:.82rem;font-weight:700;">Copy Link</a></div>
+          <a href="{% url 'blog' %}" class="read-more">More Articles <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {% endblock %}

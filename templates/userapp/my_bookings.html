@@ -1,0 +1,124 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="section-eyebrow">Account</div>
+      <h1>My <em style="color:var(--gold-light);font-style:italic;">Bookings</em></h1>
+      <p>Track all your service requests and booking history in one place.</p>
+      <div class="page-breadcrumb"><a href="{% url 'index' %}">Home</a><span>/</span>My Bookings</div>
+    </div>
+  </div>
+</div>
+<section class="section-pad" style="padding-top:50px;">
+  <div class="container">
+
+    <div style="display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap;" data-filter-group="bk">
+      <button class="cat-btn active">All</button>
+      <button class="cat-btn">Upcoming</button>
+      <button class="cat-btn">Completed</button>
+      <button class="cat-btn">Cancelled</button>
+    </div>
+    <div
+      style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-sm);"
+      class="reveal">
+      <div style="overflow-x:auto;">
+        <table class="sc-table">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Service</th>
+              <th>Worker</th>
+              <th>Date & Time</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for booking in bookings %}
+            <tr>
+              <td>#SC-{{ booking.id }}</td>
+
+              <td>{{ booking.service.name }}</td>
+
+              <td>
+                {% if booking.worker %}
+                {{ booking.worker.username }}
+                {% else %}
+                Not Assigned
+                {% endif %}
+              </td>
+
+              <td>
+                {% if booking.date %}
+                {{ booking.date }} · {{ booking.time }}
+                {% else %}
+                Not Scheduled
+                {% endif %}
+              </td>
+
+              <td style="font-weight:700;color:var(--gold);">
+                ₹{{ booking.service.base_price }}
+              </td>
+
+              <td>
+                {% if booking.status == "Pending" %}
+                <span class="badge badge-warning">Pending</span>
+
+                {% elif booking.status == "Confirmed" %}
+                <span class="badge badge-success">Confirmed</span>
+
+                {% elif booking.status == "Completed" %}
+                <span class="badge badge-navy">Completed</span>
+
+                {% elif booking.status == "Cancelled" %}
+                <span class="badge badge-danger">Cancelled</span>
+                {% endif %}
+              </td>
+
+              <td>
+                {% if booking.status == "Completed" %}
+                <a href="{% url 'add_review' booking.id %}" class="btn btn-sm btn-primary">
+                  Give Review
+                </a>
+
+                {% elif booking.status == "Cancelled" %}
+                <a href="{% url 'services' %}" style="color:var(--navy);font-size:.82rem;font-weight:700;">
+                  Rebook →
+                </a>
+
+                {% else %}
+                <a href="#" style="color:var(--navy);font-size:.82rem;font-weight:700;">
+                  Track →
+                </a>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;"><a href="{% url 'services' %}" class="btn btn-gold btn-lg"><i
+          class="bi bi-plus-circle"></i> Book New Service</a></div>
+  </div>
+</section>
+
+<style>
+  .stats-r {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  @media(max-width:768px) {
+    .stats-r {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
+
+{% endblock %}

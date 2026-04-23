@@ -1,0 +1,50 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Page Header (SAME as Apply Page) -->
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-content text-center">
+      <h1>Join as Worker</h1>
+      <p>Start earning with SkillConnect</p>
+    </div>
+  </div>
+</div>
+
+<!-- Form Section (IDENTICAL STRUCTURE) -->
+<section class="section-pad" style="background:#f8f9fa;">
+  <div class="container" style="max-width:700px;">
+
+    <div class="card p-4 shadow-sm">
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">Skills</label>
+          <input type="text" name="skills" class="form-control" placeholder="e.g. Electrician, Plumber" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Experience (Years)</label>
+          <input type="number" name="experience" class="form-control" placeholder="e.g. 2" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Upload Document</label>
+          <input type="file" name="document" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          Submit Request
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,247 @@
+{% extends 'adminapp/master.html' %}
+{% load static %}
+{% block content %}
+<!--! [Start] Main Content !-->
+<!--! ================================================================ !-->
+<main class="nxl-container">
+    <div class="nxl-content">
+        <!-- [ page-header ] start -->
+        <div class="page-header">
+            <div class="page-header-left d-flex align-items-center">
+                <div class="page-header-title">
+                    <h5 class="m-b-10">Services</h5>
+                </div>
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Home</a></li>
+                    <li class="breadcrumb-item">Services</li>
+                </ul>
+            </div>
+            <div class="page-header-right ms-auto">
+                <div class="page-header-right-items">
+                    <div class="d-flex d-md-none">
+                        <a href="javascript:void(0)" class="page-header-right-close-toggle">
+                            <i class="feather-arrow-left me-2"></i>
+                            <span>Back</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- [ page-header ] end -->
+        <!-- [ Main Content ] start -->
+        <div class="main-content">
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-success">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="card stretch stretch-full">
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover" id="projectList">
+                                    <thead>
+                                        <tr>
+                                            <th>Services</th>
+                                            <th>Category</th>
+                                            <th>Price</th>
+                                            <th>Estimate Time</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+
+
+                                    <tbody>
+                                        {% for service in services %}
+                                        <tr>
+                                            <td>
+                                                <strong>{{ service.name }}</strong><br>
+                                                <small>{{ service.description|truncatewords:10 }}</small>
+
+                                                <!-- SubServices -->
+                                                <ul style="margin-top:5px; padding-left:15px;">
+                                                    {% for sub in service.subservices.all %}
+                                                    <li>
+                                                        {{ sub.name }} - ₹{{ sub.price }}
+                                                    </li>
+                                                    {% empty %}
+                                                    <li style="color:gray;">No sub-services</li>
+                                                    {% endfor %}
+                                                </ul>
+                                            </td>
+
+                                            <td>{{ service.category.name }}</td>
+
+                                            <td>₹{{ service.base_price }}</td>
+
+                                            <td>{{ service.estimated_time }} Hrs</td>
+
+                                            <td>
+                                                <a href="?toggle_id={{ service.id }}" style="text-decoration:none;">
+                                                    {% if service.is_active %}
+                                                    <span class="badge bg-success text-white">Active</span>
+                                                    {% else %}
+                                                    <span class="badge bg-danger text-white">Inactive</span>
+                                                    {% endif %}
+                                                </a>
+                                            </td>
+
+                                            {% if view_service %}
+                                            <div class="card p-3 mb-3">
+                                                <h4>Viewing: {{ view_service.name }}</h4>
+
+                                                <p><strong>Category:</strong> {{ view_service.category.name }}</p>
+                                                <p><strong>Price:</strong> ₹{{ view_service.base_price }}</p>
+                                                <p><strong>Time:</strong> {{ view_service.estimated_time }} hrs</p>
+                                                <p><strong>Description:</strong> {{ view_service.description }}</p>
+                                            </div>
+                                            {% endif %}
+
+                                            <td>
+                                                <button class="btn btn-info btn-sm viewBtn" data-id="{{ service.id }}"
+                                                    data-name="{{ service.name }}"
+                                                    data-category="{{ service.category.name }}"
+                                                    data-price="{{ service.base_price }}"
+                                                    data-time="{{ service.estimated_time }}"
+                                                    data-description="{{ service.description }}">
+                                                    View
+                                                </button>
+
+                                                <button class="btn btn-warning btn-sm editBtn"
+                                                    data-id="{{ service.id }}" data-name="{{ service.name }}"
+                                                    data-price="{{ service.base_price }}"
+                                                    data-time="{{ service.estimated_time }}">
+                                                    Edit
+                                                </button>
+
+                                                <button class="btn btn-danger btn-sm deleteBtn"
+                                                    data-id="{{ service.id }}">
+                                                    Delete
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        {% empty %}
+                                        <tr>
+                                            <td colspan="6" style="text-align:center;">No services available</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="viewModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <!-- HEADER -->
+                    <div class="modal-header">
+                        <h5 class="modal-title">Service Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <!-- BODY -->
+                    <div class="modal-body">
+                        <h4 id="viewName"></h4>
+                        <p><strong>Category:</strong> <span id="viewCategory"></span></p>
+                        <p><strong>Price:</strong> ₹<span id="viewPrice"></span></p>
+                        <p><strong>Time:</strong> <span id="viewTime"></span> hrs</p>
+                        <p><strong>Description:</strong> <span id="viewDesc"></span></p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="editModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <!-- HEADER -->
+                    <div class="modal-header">
+                        <h5 class="modal-title">Edit Service</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+
+                    <!-- BODY -->
+                    <div class="modal-body">
+                        <form method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="service_id" id="editId">
+
+                            <label>Name</label>
+                            <input type="text" name="name" id="editName" class="form-control">
+
+                            <label>Price</label>
+                            <input type="number" name="price" id="editPrice" class="form-control">
+
+                            <label>Time</label>
+                            <input type="number" name="time" id="editTime" class="form-control">
+
+                            <button type="submit" class="btn btn-success mt-2">Update</button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- [ Main Content ] end -->
+    </div>
+    <!--! ================================================================ !-->
+    <!--! [End] Main Content !-->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const viewModalEl = document.getElementById('viewModal');
+            const editModalEl = document.getElementById('editModal');
+
+            const viewModal = new bootstrap.Modal(viewModalEl);
+            const editModal = new bootstrap.Modal(editModalEl);
+
+            // VIEW
+            document.querySelectorAll(".viewBtn").forEach(btn => {
+                btn.addEventListener("click", function () {
+
+                    document.getElementById("viewName").innerText = this.dataset.name;
+                    document.getElementById("viewCategory").innerText = this.dataset.category;
+                    document.getElementById("viewPrice").innerText = this.dataset.price;
+                    document.getElementById("viewTime").innerText = this.dataset.time;
+                    document.getElementById("viewDesc").innerText = this.dataset.description;
+
+                    viewModal.show();
+                });
+            });
+
+            // EDIT
+            document.querySelectorAll(".editBtn").forEach(btn => {
+                btn.addEventListener("click", function () {
+
+                    document.getElementById("editId").value = this.dataset.id;
+                    document.getElementById("editName").value = this.dataset.name;
+                    document.getElementById("editPrice").value = this.dataset.price;
+                    document.getElementById("editTime").value = this.dataset.time;
+
+                    editModal.show();
+                });
+            });
+
+        });
+    </script>
+
+
+    {% endblock %}

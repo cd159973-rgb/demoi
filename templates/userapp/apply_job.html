@@ -1,0 +1,50 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Page Header -->
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-content text-center">
+      <h1>Apply for Job</h1>
+      <p>Submit your application and join our team</p>
+    </div>
+  </div>
+</div>
+
+<!-- Form Section -->
+<section class="section-pad" style="background:#f8f9fa;">
+  <div class="container" style="max-width:700px;">
+
+    <div class="card p-4 shadow-sm">
+
+      <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">Job Title</label>
+          <input type="text" name="job_title" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Cover Letter</label>
+          <textarea name="cover_letter" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Upload Resume</label>
+          <input type="file" name="resume" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          Submit Application
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

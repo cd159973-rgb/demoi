@@ -1,0 +1,986 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %}
+
+<!-- ═══════════════ S1: HERO ═══════════════ -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-layout">
+      <div class="hero-left">
+        <div class="hero-eyebrow">Smart Workforce Management</div>
+        <h1 class="hero-h1">Connect with<br>Skilled <em>Professionals</em><br>Instantly</h1>
+        <div class="hero-cta">
+          <a href="{% url 'services' %}" class="btn btn-gold btn-lg">Book a Service <i
+              class="bi bi-arrow-right"></i></a>
+          <a href="{% url 'career' %}" class="btn btn-ghost-white btn-lg">Join as Worker</a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avs">
+            <div class="trust-av">R</div>
+            <div class="trust-av">S</div>
+            <div class="trust-av">A</div>
+            <div class="trust-av" style="background:var(--navy-mid);color:rgba(255,255,255,.7);font-size:.62rem;">+4k
+            </div>
+          </div>
+          <div style="color:#fbbf24;font-size:medium " class="trust-txt">Trusted by professionals<br>across Indian
+            cities </div>
+        </div>
+      </div>
+      <div class="hero-right reveal-right">
+        <div class="hero-glow"></div>
+        <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=860&q=80"
+          alt="Technician at work" class="hero-img">
+        <!-- Floating cards -->
+        <div class="float-card fc-1 hero-fc1">
+          <div class="float-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+          <div>
+            <div class="float-label">Avg. Response</div>
+            <div class="float-val">Under 30 min</div>
+          </div>
+        </div>
+        <div class="float-card fc-2 hero-fc2">
+          <div class="float-icon" style="background:var(--gold-pale);color:var(--gold);"><i class="bi bi-star-fill"></i>
+          </div>
+          <div>
+            <div class="float-label">Customer Rating</div>
+            <div class="float-val">4.9 / 5.0</div>
+          </div>
+        </div>
+      </div>
+      <p class="hero-p" style="color:#fbbf24;font-size:large">SkillConnect uses intelligent AI to match you with the
+        best-fit, verified professionals for every home and business need — in minutes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S2: PARTNERS ═══════════════ -->
+<section class="partners-wrap section-pad-sm">
+  <div class="container">
+    <p
+      style="font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--text-light);text-align:center;margin-bottom:24px;">
+      Trusted by India's best companies</p>
+    <div class="partners-inner">
+      <div class="partner-item reveal delay-1">TATA Group</div>
+      <div class="partner-item reveal delay-2">Reliance</div>
+      <div class="partner-item reveal delay-3">Adani</div>
+      <div class="partner-item reveal delay-1">Amazon India</div>
+      <div class="partner-item reveal delay-2">Google</div>
+      <div class="partner-item reveal delay-3">Infosys</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S3: SERVICES ═══════════════ -->
+<section class="services-wrap section-pad" id="services">
+  <div class="container">
+    <div style="text-align:center;max-width:560px;margin:0 auto 52px;">
+      <div class="section-eyebrow">Our Services</div>
+      <h2 class="section-title">Everything Your Home<br><em class="highlight">Needs</em>, One Platform</h2>
+      <p class="section-subtitle" style="margin:14px auto 0;">Verified professionals across 30+ categories, available
+        24/7.</p>
+    </div>
+    <div class="grid-4">
+      <div class="service-card reveal delay-1">
+        <div class="icon-box"><i class="bi bi-lightning-charge"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Electrical</h4>
+        <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;">Wiring, panel upgrades, smart home setup &
+          repairs.</p>
+        <div class="svc-price">From ₹299</div>
+        <a href="{% url 'services' %}" class="svc-link">Book Now <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="icon-box"><i class="bi bi-droplet"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Plumbing</h4>
+        <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;">Leakages, pipe installation, drainage &
+          fittings.</p>
+        <div class="svc-price">From ₹249</div>
+        <a href="{% url 'services' %}" class="svc-link">Book Now <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal delay-3">
+        <div class="icon-box"><i class="bi bi-house-heart"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Deep Cleaning</h4>
+        <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;">Full sanitization, kitchen, bathroom &
+          post-build cleanup.</p>
+        <div class="svc-price">From ₹599</div>
+        <a href="{% url 'services' %}" class="svc-link">Book Now <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal delay-4">
+        <div class="icon-box"><i class="bi bi-tools"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Appliance Repair</h4>
+        <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;">AC, fridge, washer, TV & all appliance
+          repair.</p>
+        <div class="svc-price">From ₹399</div>
+        <a href="{% url 'services' %}" class="svc-link">Book Now <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal delay-1">
+        <div class="icon-box"><i class="bi bi-brush"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Painting</h4>
+        <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;">Interior, exterior, texture & waterproofing
+          work.</p>
+        <div class="svc-price">From ₹799</div>
+        <a href="{% url 'services' %}" class="svc-link">Book Now <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="icon-box"><i class="bi bi-camera-video"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">CCTV & Security</h4>
+        <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;">Camera setup, DVR config & smart security
+          systems.</p>
+        <div class="svc-price">From ₹999</div>
+        <a href="{% url 'services' %}" class="svc-link">Book Now <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal delay-3">
+        <div class="icon-box"><i class="bi bi-tree"></i></div>
+        <h4 style="font-size:1rem;color:var(--text-dark);margin-bottom:8px;">Garden Care</h4>
+        <p style="font-size:.84rem;color:var(--text-muted);line-height:1.7;">Landscaping, lawn mowing & plant care
+          services.</p>
+        <div class="svc-price">From ₹349</div>
+        <a href="{% url 'services' %}" class="svc-link">Book Now <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="service-card reveal delay-4"
+        style="background:var(--navy);border-color:var(--navy);justify-content:center;align-items:center;text-align:center;">
+        <div class="icon-box"
+          style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;margin:0 auto 16px;"><i
+            class="bi bi-plus"></i></div>
+        <h4 style="color:#fff;font-size:1rem;margin-bottom:8px;">30+ More</h4>
+        <p style="font-size:.84rem;color:rgba(255,255,255,.55);">Browse the full service catalogue.</p>
+        <a href="{% url 'services' %}" class="btn btn-gold btn-sm" style="margin-top:20px;">View All</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S4: STATS ═══════════════ -->
+<section class="stat-band">
+  <div class="container">
+    <div class="stats-grid-4">
+      <div class="stat-item reveal delay-1">
+        <div class="stat-num"><span class="counter" data-target="{{ total_workers }}" data-suffix="+">0+</span></div>
+        <div class="stat-label">{{ total_workers }}+ Skilled Workers</div>
+      </div>
+      <div class="stat-item reveal delay-2">
+        <div class="stat-num"><span class="counter" data-target="{{ completed_jobs }}" data-suffix="+">0+</span></div>
+        <div class="stat-label">{{ completed_jobs }}+ Jobs Completed</div>
+      </div>
+      <div class="stat-item reveal delay-3">
+        <div class="stat-num"><span class="counter" data-target="{{ total_users }}" data-suffix="+">0+</span></div>
+        <div class="stat-label">{{ total_users }}+ Happy Users</div>
+      </div>
+      <div class="stat-item reveal delay-4">
+        <div class="stat-num"><span class="counter" data-target="{{ avg_rating }}" data-suffix="">0+</span></div>
+        <div class="stat-label">{{ avg_rating }} Avg Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S5: HOW IT WORKS ═══════════════ -->
+<section class="hiw-wrap section-pad" id="how">
+  <div class="container">
+    <div class="hiw-layout">
+      <div class="reveal-left">
+        <div class="section-eyebrow">How It Works</div>
+        <h2 class="section-title">Booked in <em class="highlight">3 Simple</em> Steps</h2>
+        <p class="section-subtitle">Our AI handles the hard part — finding the right professional, at the right time,
+          for your exact need.</p>
+        <div style="margin-top:40px;" class="hiw-steps">
+          <div class="hiw-step reveal delay-1">
+            <div class="hiw-step-num">01</div>
+            <div>
+              <h4>Choose Your Service</h4>
+              <p>Pick from 30+ categories. Describe the issue in just a few words — our form takes under 2 minutes.</p>
+            </div>
+          </div>
+          <div class="hiw-step reveal delay-2">
+            <div class="hiw-step-num">02</div>
+            <div>
+              <h4>AI Finds Your Best Match</h4>
+              <p>Our algorithm scores workers on skill, proximity, rating, and availability — and picks the ideal one
+                for you.</p>
+            </div>
+          </div>
+          <div class="hiw-step reveal delay-3">
+            <div class="hiw-step-num">03</div>
+            <div>
+              <h4>Service Done. Invoice Sent.</h4>
+              <p>Your professional arrives on schedule. A digital invoice is automatically created and sent after
+                completion.</p>
+            </div>
+          </div>
+        </div>
+        <a href="{% url 'services' %}" class="btn btn-primary btn-lg" style="margin-top:36px;">Book a Service <i
+            class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="hiw-img-wrap reveal-right">
+        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80"
+          alt="Professional at work" class="hiw-main-img">
+        <div class="hiw-badge">
+          <div class="hiw-badge-icon"><i class="bi bi-shield-check"></i></div>
+          <div>
+            <div style="font-size:.72rem;color:var(--text-muted);">VERIFIED WORKER</div>
+            <div style="font-family:var(--font-display);font-weight:700;font-size:.95rem;color:var(--text-dark);">Rajesh
+              Kumar — Electrician</div>
+            <div style="font-size:.72rem;color:var(--gold);">★ 4.9 · 420 jobs completed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S6: FEATURES ═══════════════ -->
+<section class="features-wrap section-pad" id="features">
+  <div class="container">
+    <div class="features-layout">
+      <div class="reveal-left">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80"
+          alt="Smart Technology" class="features-img">
+      </div>
+      <div class="reveal-right">
+        <div class="section-eyebrow" style="color:var(--gold-light);">
+          <div style="width:24px;height:2px;background:var(--gold-light);border-radius:2px;"></div>Smart Features
+        </div>
+        <h2 class="section-title" style="color:var(--white);">Built with <em
+            style="color:var(--gold-light);font-style:italic;">Intelligence</em></h2>
+        <p style="color:rgba(255,255,255,.5);font-size:1rem;margin:14px 0 36px;line-height:1.8;">Every feature is
+          engineered to make service delivery smarter, safer, and more reliable.</p>
+        <div class="feature-row reveal delay-1">
+          <div class="feature-icon"><i class="bi bi-camera"></i></div>
+          <div>
+            <h5>Face Recognition Auth</h5>
+            <p>Workers authenticate biometrically at job start — 99.2% accuracy, zero fraud.</p>
+          </div>
+        </div>
+        <div class="feature-row reveal delay-2">
+          <div class="feature-icon"><i class="bi bi-geo-alt"></i></div>
+          <div>
+            <h5>GPS-Based Smart Matching</h5>
+            <p>Location intelligence assigns the nearest, most qualified worker every time.</p>
+          </div>
+        </div>
+        <div class="feature-row reveal delay-3">
+          <div class="feature-icon"><i class="bi bi-file-earmark-pdf"></i></div>
+          <div>
+            <h5>Auto Digital Invoices</h5>
+            <p>GST-compliant PDF invoices auto-generated after every completed service.</p>
+          </div>
+        </div>
+        <div class="feature-row reveal delay-4">
+          <div class="feature-icon"><i class="bi bi-graph-up-arrow"></i></div>
+          <div>
+            <h5>Real-Time Admin Dashboard</h5>
+            <p>Live insights on bookings, performance, and revenue for business clients.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S7: TESTIMONIALS ═══════════════ -->
+<section class="testi-wrap section-pad" id="reviews">
+  <div class="testi-grid">
+    {% for review in reviews %}
+    <div class="testimonial-card">
+
+      <div class="stars">
+        {% for i in "12345" %}
+        {% if forloop.counter <= review.rating %} ★ {% else %} ☆ {% endif %} {% endfor %} </div>
+
+          <p class="testi-text">
+            "{{ review.review_text }}"
+          </p>
+
+          <div class="testi-author">
+            <div class="author-av">
+              {{ review.user_id|slice:":1" }}
+            </div>
+            <div>
+              <div class="author-name">
+                User {{ review.user_id }}
+              </div>
+              <div class="author-role">
+                Worker {{ review.worker_id }}
+              </div>
+            </div>
+          </div>
+
+      </div>
+      {% empty %}
+      <p>No reviews yet</p>
+      {% endfor %}
+    </div>
+</section>
+
+
+<!-- ═══════════════ S9: BLOG ═══════════════ -->
+<section class="blog-wrap section-pad" id="blog">
+  <div class="container">
+    <div
+      style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div class="section-eyebrow">Latest Updates</div>
+        <h2 class="section-title">From Our <em class="highlight">Blog</em></h2>
+      </div>
+      <a href="{% url 'blog' %}" class="btn btn-outline">View All <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal delay-1">
+        <div class="blog-img-wrap"><img
+            src="https://images.unsplash.com/photo-1581578731548-c64695cc6958?auto=format&fit=crop&w=700&q=80" alt=""
+            class="blog-img"></div>
+        <div class="blog-body">
+          <span class="blog-tag">Product Update</span>
+          <div class="blog-title">SkillConnect 2.0: Everything New in Smart Worker Assignment</div>
+          <div class="blog-meta">Jan 28, 2026 · 8 min read</div>
+          <a href="{% url 'blog_detail' %}" class="read-more">Read Article <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="blog-card reveal delay-2">
+        <div class="blog-img-wrap"><img
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80" alt=""
+            class="blog-img"></div>
+        <div class="blog-body">
+          <span class="blog-tag">Community</span>
+          <div class="blog-title">How Workers Are Earning 3x More with SkillConnect</div>
+          <div class="blog-meta">Jan 15, 2026 · 6 min read</div>
+          <a href="{% url 'blog_detail' %}" class="read-more">Read Article <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="blog-card reveal delay-3">
+        <div class="blog-img-wrap"><img
+            src="https://images.unsplash.com/photo-1521791136064-7986c2959443?auto=format&fit=crop&w=700&q=80" alt=""
+            class="blog-img"></div>
+        <div class="blog-body">
+          <span class="blog-tag">Technology</span>
+          <div class="blog-title">The Future of Smart Invoice Automation in Home Services</div>
+          <div class="blog-meta">Jan 5, 2026 · 5 min read</div>
+          <a href="{% url 'blog_detail' %}" class="read-more">Read Article <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ S10: CTA ═══════════════ -->
+<section class="section-pad" style="background:var(--white);">
+  <div class="container" style="max-width:1100px;">
+    <div class="cta-block reveal">
+      <div class="section-eyebrow" style="color:var(--gold-light);justify-content:center;margin-bottom:16px;">
+        <div style="width:24px;height:2px;background:var(--gold-light);border-radius:2px;"></div>Get Started Today
+      </div>
+      <h2>Ready to Experience<br>Smart Service Booking?</h2>
+      <p>Join 500,000+ customers who trust SkillConnect for every home and business need across India.</p>
+      <div class="cta-btns">
+        <a href="{% url 'services' %}" class="btn btn-white btn-lg">Book a Service <i class="bi bi-arrow-right"></i></a>
+        <a href="{% url 'register' %}" class="btn btn-ghost-white btn-lg">Join as Worker</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(170deg, var(--navy) 0%, var(--navy-mid) 55%, var(--cream) 55%);
+    display: flex;
+    align-items: center;
+    padding: 120px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201, 147, 58, 0.15);
+    border: 1px solid rgba(201, 147, 58, 0.3);
+    color: var(--gold-light);
+    padding: 7px 18px;
+    border-radius: var(--r-full);
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--gold-light);
+    border-radius: 50%;
+  }
+
+  .hero-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5.5vw, 5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+  }
+
+  .hero-h1 em {
+    color: var(--gold-light);
+    font-style: italic;
+  }
+
+  .hero-p {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 56px;
+  }
+
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .trust-avs {
+    display: flex;
+  }
+
+  .trust-av {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--navy);
+    background: var(--gold-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.72rem;
+    color: var(--gold);
+    margin-left: -9px;
+  }
+
+  .trust-av:first-child {
+    margin-left: 0;
+  }
+
+  .trust-txt {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .trust-txt strong {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Hero right */
+  .hero-right {
+    position: relative;
+  }
+
+  .hero-img {
+    width: 100%;
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-xl);
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-glow {
+    position: absolute;
+    inset: -30px;
+    border-radius: 60px;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201, 147, 58, 0.12), transparent 65%);
+    z-index: 1;
+  }
+
+  .hero-fc1 {
+    top: 30px;
+    left: -50px;
+    background: var(--white);
+    z-index: 5;
+  }
+
+  .hero-fc2 {
+    bottom: 40px;
+    right: -40px;
+    background: var(--white);
+    z-index: 5;
+  }
+
+  /* ── PARTNERS ── */
+  .partners-wrap {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .partners-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  /* ── SERVICES ── */
+  .services-wrap {
+    background: var(--surface-2);
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 32px 28px;
+    transition: var(--t);
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--border-mid);
+    transform: translateY(-7px);
+  }
+
+  .service-card:hover .icon-box {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+
+  .svc-price {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-top: auto;
+    padding-top: 16px;
+  }
+
+  .svc-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-top: 10px;
+    transition: var(--t-fast);
+  }
+
+  .svc-link:hover {
+    color: var(--gold);
+    gap: 9px;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .hiw-wrap {
+    background: var(--white);
+  }
+
+  .hiw-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .hiw-step {
+    display: flex;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hiw-step:last-child {
+    border-bottom: none;
+  }
+
+  .hiw-step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hiw-step:hover .hiw-step-num {
+    background: var(--gold);
+  }
+
+  .hiw-step h4 {
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+  }
+
+  .hiw-step p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .hiw-img-wrap {
+    position: relative;
+  }
+
+  .hiw-main-img {
+    width: 100%;
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-xl);
+    display: block;
+  }
+
+  .hiw-badge {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-lg);
+    white-space: nowrap;
+    z-index: 5;
+  }
+
+  .hiw-badge-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--navy);
+    border-radius: var(--r);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 1.2rem;
+  }
+
+  /* ── FEATURES ── */
+  .features-wrap {
+    background: var(--navy);
+  }
+
+  .features-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .feature-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .feature-row:last-child {
+    border-bottom: none;
+  }
+
+  .feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--r);
+    background: rgba(201, 147, 58, 0.12);
+    border: 1px solid rgba(201, 147, 58, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .feature-row h5 {
+    font-size: 0.95rem;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .feature-row p {
+    font-size: 0.83rem;
+    color: rgba(255, 255, 255, 0.45);
+    line-height: 1.7;
+  }
+
+  .features-img {
+    width: 100%;
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow-xl);
+    display: block;
+  }
+
+  /* ── STATS ── */
+  .stats-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* ── APP PREVIEW ── */
+  .app-wrap {
+    background: var(--surface-2);
+  }
+
+  .app-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .app-features {
+    list-style: none;
+    margin: 24px 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .app-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: var(--text-body);
+  }
+
+  .app-tick {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .app-mockup-wrap {
+    background: linear-gradient(145deg, var(--navy) 0%, var(--navy-soft) 100%);
+    border-radius: var(--r-xl);
+    padding: 36px;
+    box-shadow: var(--shadow-xl);
+  }
+
+  .mockup-screen {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--r-lg);
+    padding: 20px;
+  }
+
+  .m-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .m-dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .m-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .m-label {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .m-booking {
+    background: rgba(201, 147, 58, 0.12);
+    border: 1px solid rgba(201, 147, 58, 0.2);
+    border-radius: var(--r);
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+
+  .m-svc-label {
+    font-size: 0.65rem;
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: 6px;
+  }
+
+  .m-svc-name {
+    font-family: var(--font-display);
+    color: var(--white);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .m-svc-eta {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin-top: 4px;
+  }
+
+  .m-worker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--r);
+    padding: 12px;
+  }
+
+  .m-av {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(201, 147, 58, 0.2);
+    border: 1.5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--gold-light);
+  }
+
+  .m-wname {
+    font-size: 0.82rem;
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .m-wrating {
+    font-size: 0.7rem;
+    color: var(--gold-light);
+  }
+
+  .m-actions {
+    display: flex;
+    gap: 7px;
+    margin-left: auto;
+  }
+
+  .m-action-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--r-sm);
+    background: rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testi-wrap {
+    background: var(--white);
+  }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  /* ── BLOG ── */
+  .blog-wrap {
+    background: var(--surface-2);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+      padding: 110px 0 60px;
+    }
+
+    .hero-layout,
+    .hiw-layout,
+    .features-layout,
+    .app-layout {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .hero-fc1,
+    .hero-fc2 {
+      display: none;
+    }
+
+    .stats-grid-4 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .testi-grid,
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hiw-badge {
+      position: static;
+      transform: none;
+      margin-top: 20px;
+      white-space: normal;
+    }
+  }
+</style>
+
+{% endblock %}

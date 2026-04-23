@@ -1,0 +1,93 @@
+{% extends 'adminapp/master.html' %}
+{% load static %}
+{% block content %}
+
+<main class="nxl-container">
+    <div class="nxl-content">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-header-left d-flex align-items-center">
+                <div class="page-header-title">
+                    <h5>Add Service</h5>
+                </div>
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Home</a></li>
+                    <li class="breadcrumb-item">Add Service</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+
+                    <div class="card">
+                        <div class="card-body">
+
+                            <h4 class="mb-3">Add New Service</h4>
+
+                            <form method="POST">
+                                {% csrf_token %}
+
+                                <!-- Name -->
+                                <div class="mb-3">
+                                    <label class="form-label">Service Name</label>
+                                    <input type="text" name="name" class="form-control" required>
+                                </div>
+
+                                <!-- Category -->
+                                <div class="mb-3">
+                                    <label class="form-label">Category</label>
+                                    <select name="category" class="form-control" required>
+                                        {% for cat in categories %}
+                                            <option value="{{ cat.id }}">{{ cat.name }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <!-- Price -->
+                                <div class="mb-3">
+                                    <label class="form-label">Price (₹)</label>
+                                    <input type="number" name="price" class="form-control" required>
+                                </div>
+
+                                <!-- Time -->
+                                <div class="mb-3">
+                                    <label class="form-label">Estimated Time (Hours)</label>
+                                    <input type="number" name="time" class="form-control" required>
+                                </div>
+
+                                <!-- Description -->
+                                <div class="mb-3">
+                                    <label class="form-label">Description</label>
+                                    <textarea name="description" class="form-control" rows="3"></textarea>
+                                </div>
+
+                                <!-- Status -->
+                                <div class="mb-3">
+                                    <label class="form-label">Status</label>
+                                    <select name="is_active" class="form-control">
+                                        <option value="True">Active</option>
+                                        <option value="False">Inactive</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn btn-success w-100">
+                                    Add Service
+                                </button>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+{% endblock %}

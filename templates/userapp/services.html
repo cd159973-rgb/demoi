@@ -1,0 +1,77 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="section-eyebrow">What We Offer</div>
+      <h1>30+ Professional <em style="color:var(--gold-light);font-style:italic;">Services</em></h1>
+      <p>Verified professionals across every home and business need — available 24 hours a day, 7 days a week.</p>
+      <div class="page-breadcrumb"><a href="{% url 'index' %}">Home</a><span>/</span>Services</div>
+    </div>
+  </div>
+</div>
+
+<section class="section-pad" style="background:var(--white);">
+  <div class="container">
+    <!-- Filter -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:48px;"
+      data-filter-group="svc">
+      <button class="cat-btn active" data-filter="all">All Services</button>
+
+      {% for category in categories %}
+      <button class="cat-btn" data-filter="{{ category.name|lower }}">
+        {{ category.name }}
+      </button>
+      {% endfor %}
+    </div>
+
+    <div class="grid-4" id="svcGrid">
+
+      {% for service in services %}
+      <div class="service-card">
+
+        <h4>{{ service.name }}</h4>
+        <p>₹{{ service.base_price }}</p>
+
+        <!-- ✅ STATUS MESSAGE -->
+        {% if not service.is_active %}
+        <p style="color:red; font-size:13px; font-weight:600;">
+          This Service is currently unavailable
+        </p>
+        {% endif %}
+
+        <!-- ✅ BUTTON -->
+        {% if service.is_active %}
+        <a href="{% url 'booking' service.id %}" class="btn btn-primary">
+          Book Now
+        </a>
+        {% else %}
+        <button class="btn btn-secondary" disabled>
+          Unavailable
+        </button>
+        {% endif %}
+
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="section-pad-sm" style="background:var(--surface-2);">
+  <div class="container" style="max-width:1100px;">
+    <div class="cta-block reveal">
+      <h2>Can't Find Your Service?</h2>
+      <p>We offer 30+ services. Contact us and we'll match you with the right professional for any need.</p>
+      <div class="cta-btns"><a href="{% url 'contact' %}" class="btn btn-white btn-lg">Contact Us <i
+            class="bi bi-arrow-right"></i></a>
+        <a href="{% url 'services' %}" class="btn btn-ghost-white btn-lg">Browse Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,157 @@
+{% extends 'adminapp/master.html' %}
+{% load static %}
+{% block content %}
+<!--! [Start] Main Content !-->
+<!--! ================================================================ !-->
+<main class="nxl-container">
+    <div class="nxl-content">
+        <!-- [ page-header ] start -->
+        <div class="page-header">
+            <div class="page-header-left d-flex align-items-center">
+                <div class="page-header-title">
+                    <h5 class="m-b-10">Customers</h5>
+                </div>
+                <ul class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Home</a></li>
+                    <li class="breadcrumb-item">View</li>
+                </ul>
+            </div>
+            <div class="page-header-right ms-auto">
+                <div class="page-header-right-items">
+                    <div class="d-flex d-md-none">
+                        <a href="javascript:void(0)" class="page-header-right-close-toggle">
+                            <i class="feather-arrow-left me-2"></i>
+                            <span>Back</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="d-md-none d-flex align-items-center">
+                    <a href="javascript:void(0)" class="page-header-right-open-toggle">
+                        <i class="feather-align-right fs-20"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- [ page-header ] end -->
+        <!-- [ Main Content ] start -->
+        <div class="main-content">
+
+            <div class="row">
+                <!-- ✅ ADD USER LIST HERE -->
+                <div class="col-xxl-3 col-xl-4">
+                    <div class="card">
+                        <div class="card-body">
+
+                            <h6 class="mb-3">Users</h6>
+
+                            <div class="user-list">
+                                {% for user in users %}
+
+                                <a href="?user_id={{ user.id }}" style="text-decoration:none;">
+                                    <div class="d-flex align-items-center mb-3 p-2 border rounded">
+
+                                        <img src="{{ user.profile_image.url }}" class="rounded-circle me-2" width="40">
+
+                                        <div>
+                                            <div class="fw-bold">{{ user.username }}</div>
+                                            <small>{{ user.email }}</small>
+                                        </div>
+
+                                    </div>
+                                </a>
+
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xxl-4 col-xl-6">
+                    <div class="card stretch stretch-full">
+                        <div class="card-body">
+                            <div class="mb-4 text-center">
+                                <div class="wd-150 ht-150 mx-auto mb-3 position-relative">
+                                    <div class="avatar-image wd-150 ht-150 border border-5 border-gray-3">
+                                        <img src="{{ selected_user.profile_image.url }}" alt="" class="img-fluid">
+                                    </div>
+                                    <div class="wd-10 ht-10 text-success rounded-circle position-absolute translate-middle"
+                                        style="top: 76%; right: 10px">
+                                        <i class="bi bi-patch-check-fill"></i>
+                                    </div>
+                                </div>
+                                <div class="mb-4">
+                                    <a href="javascript:void(0);" class="fs-14 fw-bold d-block">
+                                        {{selected_user.username }}</a>
+                                    <a href="javascript:void(0);"
+                                        class="fs-12 fw-normal text-muted d-block">{{selected_user.email }}</a>
+                                </div>
+
+                            </div>
+                            <ul class="list-unstyled mb-4">
+                                <li class="hstack justify-content-between mb-4">
+                                    <span class="text-muted fw-medium hstack gap-3"><i
+                                            class="feather-map-pin"></i>Location</span>
+                                    <a href="javascript:void(0);" class="float-end">{{ selected_user.city }}</a>
+                                </li>
+                                <li class="hstack justify-content-between mb-4">
+                                    <span class="text-muted fw-medium hstack gap-3"><i
+                                            class="feather-phone"></i>Phone</span>
+                                    <a href="javascript:void(0);" class="float-end">{{ selected_user.phone }}</a>
+                                </li>
+                                <li class="hstack justify-content-between mb-0">
+                                    <span class="text-muted fw-medium hstack gap-3"><i
+                                            class="feather-mail"></i>Email</span>
+                                    <a href="javascript:void(0);" class="float-end">{{ selected_user.email }}</a>
+                                </li>
+                                <li class="hstack justify-content-between mb-0">
+                                    <span class="text-muted fw-medium hstack gap-3"><i
+                                            class="feather-mail"></i>Role</span>
+                                    <a href="javascript:void(0);" class="float-end">{{ selected_user.role }}</a>
+                                </li>
+                                <li class="hstack justify-content-between mb-0">
+                                    <span class="text-muted fw-medium hstack gap-3"><i class="feather-clock"></i>Created
+                                        At</span>
+                                    <a href="javascript:void(0);" class="float-end">{{ selected_user.created_at }}</a>
+                                </li>
+                            </ul>
+
+                        </div>
+                    </div>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.phone }}</td>
+                            <td>{{ user.role }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4">No users found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+
+        <!--! ================================================================ !-->
+        <!--! [End] Theme Customizer !-->
+        <!--! ================================================================ !-->
+        <!--! ================================================================ !-->

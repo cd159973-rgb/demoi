@@ -1,0 +1,110 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="section-eyebrow">Our Blog</div>
+      <h1>Insights, Updates &amp; <em style="color:var(--gold-light);font-style:italic;">Stories</em></h1>
+      <p>Product updates, community spotlights, and tips from the SkillConnect team.</p>
+      <div class="page-breadcrumb"><a href="{% url 'index' %}">Home</a><span>/</span>Blog</div>
+    </div>
+  </div>
+</div>
+<section class="section-pad" style="background:var(--white);">
+  <div class="container">
+    <!-- Featured -->
+    <div
+      style="display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-md);margin-bottom:48px;"
+      class="featured-post reveal">
+      <div class="blog-img-wrap" style="border-radius:0;"><img
+          src="https://images.unsplash.com/photo-1581578731548-c64695cc6958?auto=format&fit=crop&w=800&q=80" alt=""
+          style="width:100%;height:100%;object-fit:cover;min-height:360px;transition:transform .5s ease;"></div>
+      <div style="padding:44px;display:flex;flex-direction:column;justify-content:center;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><span class="blog-tag"
+            style="margin:0;">✦ Featured</span><span style="font-size:.72rem;color:var(--text-muted);">Product
+            Update</span></div>
+        <div class="blog-title" style="font-size:1.5rem;margin-bottom:14px;line-height:1.3;">SkillConnect 2.0:
+          Everything New in Smart Worker Assignment</div>
+        <p style="font-size:.88rem;color:var(--text-muted);line-height:1.8;margin-bottom:20px;">A complete breakdown of
+          our new AI matching engine, face-recognition auth, and the analytics dashboard changing how businesses manage
+          workforce.</p>
+        <div class="blog-meta" style="margin-bottom:18px;">Jan 28, 2026 · 8 min · Arjun Kapoor, CEO</div>
+        <a href="{% url 'blog_detail' %}" class="read-more">Read Full Article <i class="bi bi-arrow-right"></i></a>
+      </div>
+    </div>
+    <!-- Filter -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px;" data-filter-group="blog">
+      <button class="cat-btn active">All</button><button class="cat-btn">Product</button><button
+        class="cat-btn">Community</button><button class="cat-btn">Technology</button><button
+        class="cat-btn">Tips</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;" class="blog-g">
+      <div class="blog-card reveal delay-1">
+        <div class="blog-img-wrap"><img
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=700&q=80" alt=""
+            class="blog-img"></div>
+        <div class="blog-body"><span class="blog-tag">Community</span>
+          <div class="blog-title">How Workers Are Earning 3x More with SkillConnect</div>
+          <div class="blog-meta">Jan 15, 2026 · 6 min read</div><a href="{% url 'blog_detail' %}" class="read-more">Read
+            More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="blog-card reveal delay-2">
+        <div class="blog-img-wrap"><img
+            src="https://images.unsplash.com/photo-1521791136064-7986c2959443?auto=format&fit=crop&w=700&q=80" alt=""
+            class="blog-img"></div>
+        <div class="blog-body"><span class="blog-tag">Technology</span>
+          <div class="blog-title">The Future of Smart Invoice Automation in Home Services</div>
+          <div class="blog-meta">Jan 5, 2026 · 5 min read</div><a href="{% url 'blog_detail' %}" class="read-more">Read
+            More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="blog-card reveal delay-3">
+        <div class="blog-img-wrap"><img
+            src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=700&q=80" alt=""
+            class="blog-img"></div>
+        <div class="blog-body"><span class="blog-tag">Tips</span>
+          <div class="blog-title">5 Things to Check Before Hiring an Electrician</div>
+          <div class="blog-meta">Dec 28, 2025 · 4 min read</div><a href="{% url 'blog_detail' %}" class="read-more">Read
+            More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="blog-card reveal delay-1">
+        <div class="blog-img-wrap"><img
+            src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=700&q=80" alt=""
+            class="blog-img"></div>
+        <div class="blog-body"><span class="blog-tag">Product</span>
+          <div class="blog-title">New Feature: Real-Time Worker Tracking is Now Live</div>
+          <div class="blog-meta">Dec 18, 2025 · 3 min read</div><a href="{% url 'blog_detail' %}" class="read-more">Read
+            More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="blog-card reveal delay-2">
+        <div class="blog-img-wrap"><img
+            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=700&q=80" alt=""
+            class="blog-img"></div>
+        <div class="blog-body"><span class="blog-tag">Community</span>
+          <div class="blog-title">SkillConnect Expands to 50 New Indian Cities in 2025</div>
+          <div class="blog-meta">Dec 5, 2025 · 5 min read</div><a href="{% url 'blog_detail' %}" class="read-more">Read
+            More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="blog-card reveal delay-3">
+        <div class="blog-img-wrap"><img
+            src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=80" alt=""
+            class="blog-img"></div>
+        <div class="blog-body"><span class="blog-tag">Technology</span>
+          <div class="blog-title">How GPS Matching Reduces Service Time by 40%</div>
+          <div class="blog-meta">Nov 22, 2025 · 6 min read</div><a href="{% url 'blog_detail' %}" class="read-more">Read
+            More <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="pagination"><a href="#" class="pag-btn active">1</a><a href="#" class="pag-btn">2</a><a href="#"
+        class="pag-btn">3</a><a href="#" class="pag-btn"><i class="bi bi-arrow-right"></i></a></div>
+  </div>
+</section>
+
+{% endblock %}

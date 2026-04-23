@@ -1,0 +1,138 @@
+{% extends 'userapp/master.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="page-hero">
+  <div class="container">
+    <div class="page-hero-content">
+      <div class="section-eyebrow">Get in Touch</div>
+      <h1>We'd Love to <em style="color:var(--gold-light);font-style:italic;">Hear From You</em></h1>
+      <p>Our team is available 24/7. Reach out and we'll respond within 2 hours.</p>
+      <div class="page-breadcrumb"><a href="{% url 'index' %}">Home</a><span>/</span>Contact</div>
+    </div>
+  </div>
+</div>
+<section class="section-pad" style="padding-top:60px;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start;" class="c-grid">
+      <div>
+        <div class="section-eyebrow">Contact Details</div>
+        <h2 class="section-title" style="margin-bottom:14px;">We're Here<br>to <em class="highlight">Help</em></h2>
+        <p style="color:var(--text-muted);margin-bottom:32px;line-height:1.8;">Whether you have questions about
+          services, pricing, or anything else — our team is ready.</p>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="contact-item reveal delay-1">
+            <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:.92rem;color:var(--text-dark);">Call Us</div>
+              <div style="font-size:.84rem;color:var(--text-muted);margin-top:3px;">+91 98765 43210 · 24/7</div>
+            </div>
+          </div>
+          <div class="contact-item reveal delay-2">
+            <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:.92rem;color:var(--text-dark);">Email</div>
+              <div style="font-size:.84rem;color:var(--text-muted);margin-top:3px;">support@skillconnect.in</div>
+            </div>
+          </div>
+          <div class="contact-item reveal delay-3">
+            <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:.92rem;color:var(--text-dark);">Head Office</div>
+              <div style="font-size:.84rem;color:var(--text-muted);margin-top:3px;">CG Road, Ahmedabad 380006</div>
+            </div>
+          </div>
+          <div class="contact-item reveal delay-4">
+            <div class="contact-icon"><i class="bi bi-clock"></i></div>
+            <div>
+              <div style="font-weight:700;font-size:.92rem;color:var(--text-dark);">Hours</div>
+              <div style="font-size:.84rem;color:var(--text-muted);margin-top:3px;">Mon–Sun · 8AM to 10PM IST</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:28px;">
+          <div
+            style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:12px;">
+            Follow Us</div>
+          <div class="social-links" style="justify-content:flex-start;">
+            <a href="#" class="social-link"
+              style="background:var(--surface-3);border-color:var(--border);color:var(--text-muted);"><i
+                class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-link"
+              style="background:var(--surface-3);border-color:var(--border);color:var(--text-muted);"><i
+                class="bi bi-instagram"></i></a>
+            <a href="#" class="social-link"
+              style="background:var(--surface-3);border-color:var(--border);color:var(--text-muted);"><i
+                class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+      <div
+        style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);padding:44px;box-shadow:var(--shadow-md);"
+        class="reveal-right">
+        <h3 style="font-family:var(--font-display);font-size:1.4rem;color:var(--text-dark);margin-bottom:28px;">Send a
+          Message</h3>
+
+
+
+        <form method="POST" action="">
+          {% csrf_token %}
+
+          {% if messages %}
+          {% for message in messages %}
+          <div class="alert alert-success">{{ message }}</div>
+          {% endfor %}
+          {% endif %}
+
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="form-group"><label class="form-label">Your Name *</label>
+              <input type="text" name="name" class="form-control" placeholder="Arjun Sharma" required>
+            </div>
+            <div class="form-group"><label class="form-label">Phone</label><input type="tel" name="phone"
+                class="form-control" placeholder="+91 98765 43210"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Email *</label><input type="email" name="email"
+              class="form-control" placeholder="arjun@example.com" required></div>
+          <div class="form-group"><label class="form-label">Subject</label><select name="subject" class="form-control">
+              <option>General Inquiry</option>
+              <option>Booking Issue</option>
+              <option>Worker Complaint</option>
+              <option>Payment Query</option>
+              <option>Partnership</option>
+              <option>Other</option>
+            </select></div>
+          <div class="form-group"><label class="form-label">Message *</label><textarea name="message"
+              class="form-control" rows="5" placeholder="Describe your query in detail..." required></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;">Send
+            Message <i class="bi bi-send"></i></button>
+        </form>
+      </div>
+    </div>
+    <div
+      style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-xl);height:280px;margin-top:56px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);gap:10px;font-size:1rem;"
+      class="reveal">
+      <i class="bi bi-map" style="font-size:1.5rem;color:var(--gold);"></i>
+      <span>SkillConnect HQ — CG Road, Ahmedabad · Map loads here in production</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .c-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  @media(max-width:768px) {
+    .c-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+  }
+</style>
+
+{% endblock %}
